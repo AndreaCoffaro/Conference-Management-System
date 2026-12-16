@@ -1,0 +1,20 @@
+name: Verifica
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pypdf
+      - run: |
+          python - <<'PY'
+          from pypdf import PdfReader
+          for name in ['RAD', 'ODD', 'SDD']:
+              doc = PdfReader(f'documentation/{name}.pdf')
+              assert len(doc.pages) > 0
+              assert any(page.extract_text().strip() for page in doc.pages)
+              print(name, len(doc.pages))
+          PY

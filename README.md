@@ -38,3 +38,17 @@ Repository e pattern DAO.
 
 Il repository contiene la documentazione progettuale.
 Non comprende un'implementazione eseguibile del sistema.
+
+## Percorso di lettura
+
+Per un primo inquadramento partire dal documento SDD (31 pagine), quindi consultare RAD (163 pagine) per i requisiti e ODD (15 pagine) per la progettazione a oggetti.
+
+```mermaid
+flowchart TD
+    A["Interfaccia JavaFX"] --> B["Logica applicativa Java"]
+    B --> C["Repository e DAO"]
+    C --> D["JDBC"]
+    D --> E["SQLite"]
+```
+
+Lo schema sintetizza i livelli progettati. I dettagli sono descritti nei PDF collegati sopra.
